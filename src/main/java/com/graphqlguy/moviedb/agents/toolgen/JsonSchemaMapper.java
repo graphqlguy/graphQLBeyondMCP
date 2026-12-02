@@ -1,5 +1,6 @@
 package com.graphqlguy.moviedb.agents.toolgen;
 
+import graphql.schema.GraphQLArgument;
 import graphql.schema.GraphQLEnumType;
 import graphql.schema.GraphQLEnumValueDefinition;
 import graphql.schema.GraphQLInputObjectField;
@@ -26,8 +27,9 @@ import java.util.Map;
  *   it travels in JSON regardless of what the server stores.
  * - enums become string types with an explicit value list, so the model can only
  *   choose values that exist.
- * - non-null wrappers do not change the type; they put the field on the parent's
- *   "required" list, which is where JSON Schema expresses obligation.
+ * - non-null wrappers do not change the type. A non-null field or argument without a
+ *   default value goes on the parent's "required" list, which is where JSON Schema
+ *   expresses obligation. A default value lets the caller leave the value out.
  * - lists become arrays of the mapped element type.
  * - input objects map recursively to nested object schemas.
  */
@@ -37,7 +39,7 @@ public class JsonSchemaMapper {
         return mapType(unwrapNonNull(type));
     }
 
-    /** Non-null says the value is required, which the caller records; the type is inside. */
+    /** The type inside a non-null wrapper; isRequired decides whether the value is required. */
     public static GraphQLInputType unwrapNonNull(GraphQLInputType type) {
         if (type instanceof GraphQLNonNull nonNull) {
             return (GraphQLInputType) nonNull.getWrappedType();
@@ -45,8 +47,17 @@ public class JsonSchemaMapper {
         return type;
     }
 
-    public static boolean isRequired(GraphQLInputType type) {
-        return type instanceof GraphQLNonNull;
+    /**
+     * A non-null argument is required unless it has a default value, which the server
+     * uses when the client leaves the argument out.
+     */
+    public static boolean isRequired(GraphQLArgument argument) {
+        return argument.getType() instanceof GraphQLNonNull && !argument.hasSetDefaultValue();
+    }
+
+    /** The same rule for a field of an input object. */
+    public static boolean isRequired(GraphQLInputObjectField field) {
+        return field.getType() instanceof GraphQLNonNull && !field.hasSetDefaultValue();
     }
 
     private Map<String, Object> mapType(GraphQLType type) {
@@ -80,7 +91,7 @@ public class JsonSchemaMapper {
                         fieldSchema.put("description", field.getDescription().strip());
                     }
                     properties.put(field.getName(), fieldSchema);
-                    if (isRequired(field.getType())) {
+                    if (isRequired(field)) {
                         required.add(field.getName());
                     }
                 }
