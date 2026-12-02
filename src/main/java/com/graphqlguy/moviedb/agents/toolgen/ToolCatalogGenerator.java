@@ -77,7 +77,7 @@ public class ToolCatalogGenerator {
                     argSchema.put("description", argument.getDescription().strip());
                 }
                 properties.put(argument.getName(), argSchema);
-                if (JsonSchemaMapper.isRequired(argument.getType())) {
+                if (JsonSchemaMapper.isRequired(argument)) {
                     required.add(argument.getName());
                 }
             }
