@@ -67,15 +67,15 @@ public class DeferDemo {
             incremental.getIncrementalItemPublisher().subscribe(
                     new Subscriber<DelayedIncrementalPartialResult>() {
                         public void onSubscribe(Subscription subscription) {
-                    subscription.request(Long.MAX_VALUE);
-                }
+                            subscription.request(Long.MAX_VALUE);
+                        }
                         public void onNext(DelayedIncrementalPartialResult payload) {
                             System.out.printf("[t=%4dms] deferred payload: %s%n",
                                     System.currentTimeMillis() - start, payload.toSpecification());
                         }
                         public void onError(Throwable failure) {
-                    done.countDown();
-                }
+                            done.countDown();
+                        }
                         public void onComplete() { done.countDown(); }
                     });
             done.await();
