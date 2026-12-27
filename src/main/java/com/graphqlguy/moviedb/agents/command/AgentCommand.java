@@ -3,7 +3,7 @@ package com.graphqlguy.moviedb.agents.command;
 import java.util.List;
 
 /**
- * One command the application can run. Each class of this course adds one, and the
+ * One command the application can run. Most lessons of this course add one, and the
  * application discovers them as beans, so a new command means a new file rather
  * than a longer switch statement.
  */
@@ -20,7 +20,7 @@ public interface AgentCommand {
         return "";
     }
 
-    /** Where the command sits in the menu: the class that introduces it, times ten. */
+    /** Where the command sits in the menu: the lesson that introduces it, times ten. */
     int order();
 
     void run(List<String> args, CommandContext context) throws Exception;
