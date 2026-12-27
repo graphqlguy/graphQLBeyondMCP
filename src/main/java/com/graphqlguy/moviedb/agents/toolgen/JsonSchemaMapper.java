@@ -18,8 +18,8 @@ import java.util.Map;
 
 /**
  * Translates GraphQL input types into JSON Schema, the language every major model
- * provider expects tool parameters in. The mapping is mechanical, which is the whole
- * point of this class of the course: the schema already contains everything a tool
+ * provider expects tool parameters in. The mapping is mechanical, which is the main
+ * point of Class 2: the schema already contains everything a tool
  * definition needs, so producing one is translation, never authoring.
  * <p>
  * The rules, each mirroring a GraphQL concept:
