@@ -136,13 +136,18 @@ printf "y\n" | java -jar target/moviedb-agents-0.0.1-SNAPSHOT.jar agent add Alie
 ## Class 11: testing
 
 ```bash
-mvn test
+mvn clean test
+
+# The tagged scenario test, which needs Ollama on 11434 and the service on 8081
+mvn clean test -Pscenario
 ```
 
-Eight tests in three layers: the JSON Schema translation rules pinned as
-executable facts, the catalog compared against a committed golden copy (the
+The ordinary build runs eleven tests: the JSON Schema translation rules pinned
+as executable facts; the catalog compared against a committed golden copy (the
 drift gate: schema changes fail the build until the catalog is deliberately
-regenerated in the same review), and the callback's safety behaviors asserted
-against an embedded HTTP stub: a denied write never touches the wire, the
-budget throws an exception past its ceiling, and flattened single-input
-arguments arrive at the server wrapped.
+regenerated in the same review), with every generated document validated against
+the schema; the callback's safety behaviors asserted against an embedded HTTP
+stub (a denied write never touches the wire, the budget throws an exception past
+its ceiling, and flattened single-input arguments arrive at the server wrapped);
+and the agent loop driven by scripted model replies. The scenario profile runs
+the real loop with a local model.
