@@ -16,7 +16,7 @@
 
 	<properties>
 		<java.version>21</java.version>
-		<langchain4j.version>1.19.0</langchain4j.version>
+		<langchain4j.version>1.25.0</langchain4j.version>
 	</properties>
 
 	<dependencyManagement>
@@ -58,7 +58,7 @@
 		</dependency>
 		<!-- LangChain4j, the second JVM agent framework this course teaches. The plain
 		     GA libraries, deliberately: the Boot 4 starters exist but are beta-versioned
-		     as of August 2026, and the course pins GA artifacts only. -->
+		     as of December 2026, and the course pins GA artifacts only. -->
 		<dependency>
 			<groupId>dev.langchain4j</groupId>
 			<artifactId>langchain4j</artifactId>
