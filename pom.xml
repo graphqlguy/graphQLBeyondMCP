@@ -95,7 +95,7 @@
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-tool-search-advisor</artifactId>
 		</dependency>
-		<!-- The course's fixed token yardstick -->
+		<!-- The tokenizer behind every token count in the course -->
 		<dependency>
 			<groupId>com.knuddels</groupId>
 			<artifactId>jtokkit</artifactId>
