@@ -23,7 +23,7 @@ import java.util.Scanner;
 
 /**
  * The entry point, and deliberately thin: it builds what every command shares,
- * then hands over to one {@link AgentCommand}. Each class of this course adds a
+ * then hands over to one {@link AgentCommand}. Most lessons of this course add a
  * command class, so the file you are reading stays the same size throughout.
  * <p>
  * Run it with a command name and its arguments, or with none at all to choose
