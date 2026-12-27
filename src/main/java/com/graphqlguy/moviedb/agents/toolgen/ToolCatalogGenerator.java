@@ -20,8 +20,8 @@ import java.util.Map;
 
 /**
  * Walks the schema's Query and Mutation roots and emits one tool per allow-listed
- * operation. Generation is a build-time activity: the catalog is a reviewable
- * artifact, regenerated when the schema changes, never assembled at request time.
+ * operation. It reads the committed schema snapshot, so the catalog is a reviewable
+ * artifact that changes only when a reviewed change to the snapshot lands.
  * <p>
  * The selection set each tool executes is generated with a deliberate default: the
  * scalar and enum fields of the returned object type, one level deep. That default
