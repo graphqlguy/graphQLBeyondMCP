@@ -20,10 +20,12 @@ import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.definition.ToolDefinition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.ReactorClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -82,8 +84,16 @@ class WatchListScenarioTest {
                         tool, ENDPOINT, session, approveEverything, budget), toolCalls))
                 .toList();
 
+        // RestClient.builder() finds Reactor Netty on the classpath and uses its request
+        // factory, which gives up after 10 seconds without a response. One model call can
+        // take longer than that on a laptop, so the test allows two minutes per call.
+        ReactorClientHttpRequestFactory requestFactory = new ReactorClientHttpRequestFactory();
+        requestFactory.setReadTimeout(Duration.ofMinutes(2));
         OllamaChatModel model = OllamaChatModel.builder()
-                .ollamaApi(OllamaApi.builder().baseUrl("http://localhost:11434").build())
+                .ollamaApi(OllamaApi.builder()
+                        .baseUrl("http://localhost:11434")
+                        .restClientBuilder(RestClient.builder().requestFactory(requestFactory))
+                        .build())
                 .options(OllamaChatOptions.builder().model(MODEL).build())
                 .build();
 
