@@ -58,8 +58,8 @@ public class RecommendCommand implements AgentCommand {
             return;
         }
         RunBudget budget = new RunBudget(8, 6);
-        // Reads only, and anonymously: this class is about the shape of an answer,
-        // so it leaves identity and the gate to the classes that teach them.
+        // Reads only, and anonymously: this lesson is about the shape of an answer,
+        // so it leaves identity and the gate to the lessons that teach them.
         List<OperationTool> reads = context.tools(null).stream()
                 .filter(tool -> !tool.mutation())
                 .toList();
