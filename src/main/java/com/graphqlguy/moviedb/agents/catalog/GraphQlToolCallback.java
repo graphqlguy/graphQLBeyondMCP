@@ -17,8 +17,9 @@ import java.util.Map;
  * <p>
  * The call itself is deliberately unexciting: the model's JSON arguments become
  * GraphQL variables on the persisted operation document, posted to the endpoint.
- * The model chose an operation by name and filled typed blanks; it composed
- * nothing, which is precisely the safety property the allow-list pattern provides.
+ * The model chose an operation by name and filled typed blanks; the document it
+ * runs was reviewed in advance, which is the safety property the allow-list pattern
+ * provides.
  */
 public class GraphQlToolCallback implements ToolCallback {
 
