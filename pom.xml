@@ -56,7 +56,7 @@
 			<artifactId>graphql-java</artifactId>
 			<version>25.0</version>
 		</dependency>
-		<!-- The course's fixed token yardstick -->
+		<!-- The tokenizer behind every token count in the course -->
 		<dependency>
 			<groupId>com.knuddels</groupId>
 			<artifactId>jtokkit</artifactId>
