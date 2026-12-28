@@ -90,7 +90,6 @@
 		<dependency>
 			<groupId>com.graphql-java</groupId>
 			<artifactId>graphql-java</artifactId>
-			<version>25.0</version>
 		</dependency>
 		<!-- Spring AI's progressive tool disclosure: the ToolSearchToolCallingAdvisor
 		     and its three tool indexes. Brings Lucene with it. -->
