@@ -6,7 +6,7 @@ import com.graphqlguy.moviedb.agents.toolgen.OperationTool;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.chat.client.advisor.toolsearch.ToolSearchToolCallingAdvisor;
-import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -153,7 +153,9 @@ public class ToolLiveBenchCommand implements AgentCommand {
                             .options(OllamaChatOptions.builder()
                                     .model(context.modelName())
                                     .numPredict(MAX_GENERATED_TOKENS))
-                            .advisors(advisorParams -> advisorParams.param(ChatMemory.CONVERSATION_ID,
+                            // The tool-search advisor keeps one tool index per conversation,
+                            // under this key; this command runs without a memory advisor.
+                            .advisors(advisorParams -> advisorParams.param(MemoryAdvisor.CONVERSATION_ID,
                                     backend + "-" + query.text().hashCode() + "-" + run));
                     ToolIndex index = indexFor(column.index());
                     spec = index == null
