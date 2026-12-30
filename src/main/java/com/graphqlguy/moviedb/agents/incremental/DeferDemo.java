@@ -25,7 +25,7 @@ import java.util.concurrent.CountDownLatch;
  * execution through a context flag, the deferred work only starts when a
  * subscriber attaches to the publisher, and the wire format the payloads mirror
  * is an older draft of the incremental-delivery proposal. That is the state of
- * @defer on the JVM as of August 2026.
+ * @defer on the JVM as of December 2026.
  */
 public class DeferDemo {
 
