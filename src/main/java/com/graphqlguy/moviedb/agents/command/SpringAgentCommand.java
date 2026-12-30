@@ -8,14 +8,13 @@ import org.springframework.ai.chat.client.advisor.toolsearch.ToolSearchToolCalli
 import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.model.tool.DefaultToolCallingManager;
 import org.springframework.ai.model.tool.ToolCallingManager;
-import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.chat.memory.MessageWindowChatMemory;
-import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
+import org.springframework.ai.session.SessionService;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.toolsearch.ToolIndex;
 import org.springframework.ai.tool.toolsearch.index.lucene.LuceneToolIndex;
@@ -59,11 +58,14 @@ public class SpringAgentCommand implements AgentCommand {
 
     private final ObjectProvider<ChatModel> chatModels;
     private final ObjectProvider<EmbeddingModel> embeddingModels;
+    private final SessionService sessionService;
 
     public SpringAgentCommand(ObjectProvider<ChatModel> chatModels,
-                              ObjectProvider<EmbeddingModel> embeddingModels) {
+                              ObjectProvider<EmbeddingModel> embeddingModels,
+                              SessionService sessionService) {
         this.chatModels = chatModels;
         this.embeddingModels = embeddingModels;
+        this.sessionService = sessionService;
     }
 
     @Override
@@ -112,9 +114,6 @@ public class SpringAgentCommand implements AgentCommand {
         System.out.println("task       : " + task);
         System.out.println();
 
-        // Memory is an advisor here, which is the framework being consistent with
-        // itself: the loop belongs to the advisor chain, so what the loop remembers
-        // belongs there too. One conversation id covers the whole exchange.
         // The loop belongs to the advisor, so the model-call ceiling has to belong
         // there too. A ToolCallingManager built with the run's own limits bounds how
         // far the advisor will go: each further model call needs another tool call to
@@ -123,9 +122,15 @@ public class SpringAgentCommand implements AgentCommand {
                 .maxTotalToolCalls(budget.maxToolCalls())
                 .build();
 
-        ChatMemory memory = MessageWindowChatMemory.builder().build();
-        String conversationId = "spring-agent-" + System.nanoTime();
-        ChatClient client = ChatClient.create(springModel);
+        // Memory is an advisor too: the loop belongs to the advisor chain, so what
+        // the loop remembers belongs there as well. SessionAdvisors adds two advisors.
+        // One wraps the loop and opens the session. The other runs inside the loop,
+        // adds the earlier turns to every model call, and stores each new message,
+        // tool calls and tool results included. One session id covers the exchange.
+        String sessionId = "spring-agent-" + System.nanoTime();
+        ChatClient client = ChatClient.builder(springModel)
+                .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
+                .build();
 
         String turn = task;
         while (!turn.isBlank()) {
@@ -135,8 +140,8 @@ public class SpringAgentCommand implements AgentCommand {
                     // tools(Object...) replaces toolCallbacks(), deprecated in Spring AI 2.0
                     .tools(callbacks.toArray())
                     .options(OllamaChatOptions.builder().model(context.modelName()))
-                    .advisors(MessageChatMemoryAdvisor.builder(memory).build())
-                    .advisors(advisorParams -> advisorParams.param(ChatMemory.CONVERSATION_ID, conversationId));
+                    // The session advisors and the tool-search advisor both read this id.
+                    .advisors(SessionAdvisors.session(sessionId));
 
             // Tool search, off unless asked for. Spring AI's name for sending tool
             // definitions on demand instead of all of them up front. The catalog is still
