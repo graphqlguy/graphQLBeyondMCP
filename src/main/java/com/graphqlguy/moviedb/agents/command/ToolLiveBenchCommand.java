@@ -170,8 +170,11 @@ public class ToolLiveBenchCommand implements AgentCommand {
                     try {
                         ChatResponse response = spec.call().chatResponse();
                         Usage usage = response == null ? null : response.getMetadata().getUsage();
-                        tokens = counter.tokens
-                                + (usage == null ? 0 : usage.getPromptTokens() + usage.getCompletionTokens());
+                        // The tool-calling advisor stamps the final response with the usage of every
+                        // round of the loop, so that usage alone is the run's total. The counter's sum
+                        // covers only the tool rounds, and stays the fallback when a run fails.
+                        tokens = usage == null ? counter.tokens
+                                : usage.getPromptTokens() + usage.getCompletionTokens();
                         outcome = response == null || response.getResult() == null ? "(empty response)"
                                 : response.getResult().getOutput().getText();
                     } catch (Exception failure) {
