@@ -94,6 +94,12 @@
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-tool-search-advisor</artifactId>
 		</dependency>
+		<!-- Session memory: the advisors that keep the conversation between turns.
+		     The model starter does not include them, so the project declares them. -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-session-advisor</artifactId>
+		</dependency>
 		<!-- The tokenizer behind every token count in the course -->
 		<dependency>
 			<groupId>com.knuddels</groupId>
