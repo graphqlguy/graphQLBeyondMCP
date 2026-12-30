@@ -86,7 +86,7 @@ here, which is why the model-call ceiling moves into
 java -jar target/moviedb-agents-0.0.1-SNAPSHOT.jar graph-agent add the movie with id 2 to my To watch this weekend watchlist
 ```
 
-LangGraph4j is pinned to 1.9.15 deliberately (the Maven release tag currently
+LangGraph4j is pinned to 1.9.16 deliberately (the Maven release tag currently
 points at a 2.0 beta). Checkpointing serializes state, and LangChain4j's
 message classes are not java.io.Serializable, so the graph uses the
 integration module's LC4jJacksonStateSerializer.
