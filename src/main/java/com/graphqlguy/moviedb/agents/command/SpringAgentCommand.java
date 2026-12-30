@@ -168,10 +168,12 @@ public class SpringAgentCommand implements AgentCommand {
                     ? "(the model returned an empty response)"
                     : generation.getOutput().getText()));
             if (response != null) {
+                // The advisor adds up the usage of every model call in its loop, so this
+                // is the whole turn: the calls that asked for tools, and the answer.
                 Usage usage = response.getMetadata().getUsage();
                 System.out.println("usage : " + usage.getPromptTokens() + " prompt + "
                         + usage.getCompletionTokens() + " completion tokens"
-                        + " (provider-reported, final call)");
+                        + " (provider-reported, all model calls of this turn)");
             }
             System.out.println("budget: " + budget.summary());
             System.out.println("note  : the advisor owns the loop, so the model-call ceiling"
