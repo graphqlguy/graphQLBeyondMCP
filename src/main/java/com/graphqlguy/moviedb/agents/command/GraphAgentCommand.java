@@ -133,7 +133,7 @@ public class GraphAgentCommand implements AgentCommand {
                                       LangGraphConcierge concierge,
                                       Map<String, OperationTool> byName,
                                       ApprovalGate gate) {
-        var stream = graph.stream(Map.<String, Object>of("messages", submission), config);
+        var stream = graph.stream(GraphInput.args(Map.<String, Object>of("messages", submission)), config);
         while (true) {
             String lastNode = null;
             ConciergeState lastState = null;
