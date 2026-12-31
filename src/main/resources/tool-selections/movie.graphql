@@ -1,0 +1,14 @@
+# Curated override. The generated default selects the scalar and enum fields of
+# Movie, so it leaves out `directors`, a list of Person objects. An agent asked
+# who directed a film could then find the film and still miss the answer.
+# This file keeps every field of the default and adds the directors, each with
+# the id that the person tool takes and the name that answers the question.
+# The cast and the reviews stay out. Every selected field goes back to the model
+# with each lookup, and of the three lists, the agent's tasks need only the
+# directors.
+query Tool_movie($id: ID!) {
+  movie(id: $id) {
+    id title releaseYear genre rating runtime plot posterUrl tmdbId reviewCount
+    directors { id name }
+  }
+}
