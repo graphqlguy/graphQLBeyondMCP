@@ -11,7 +11,7 @@
     "required" : [ "id" ],
     "additionalProperties" : false
   },
-  "operation" : "query Tool_movie($id: ID!) { movie(id: $id) { id title releaseYear genre rating runtime plot posterUrl tmdbId reviewCount } }",
+  "operation" : "query Tool_movie($id: ID!) {   movie(id: $id) {     id title releaseYear genre rating runtime plot posterUrl tmdbId reviewCount     directors { id name }   } }",
   "roles" : [ ],
   "tokens" : 75
 }, {
