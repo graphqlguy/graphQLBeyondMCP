@@ -5,9 +5,11 @@
 #
 # Every query must be answerable from the seeded catalog. An earlier version asked
 # who directed Blade Runner, a film missing from every catalog here, so every backend
-# scored badly because the answer was missing from the catalog.
+# scored badly because the answer was missing from the catalog. The Inception query
+# needs search and movie: tool-selections/movie.graphql adds the directors to the
+# movie tool's result.
 add The Matrix to my To watch this weekend list	search	myWatchLists	addWatchListItem
 what is the plot of The Matrix	search	movie
 which of my lists has the most items	myWatchLists
 what is in my To watch this weekend list	myWatchLists	watchList
-who directed Inception	search	person
+who directed Inception	search	movie
